@@ -18,20 +18,20 @@ npm run build     # emits dist/ (ESM + CJS + .d.ts)
 npm test          # unit tests (offline, use captured portal responses)
 ```
 
-Use it from your webshop either as a workspace/`file:` dependency or by
-publishing it to a private registry:
+Use it from your webshop as a git dependency (the `prepare` script builds
+`dist/` automatically on install), or publish it to a registry:
 
 ```jsonc
 // webshop package.json
 "dependencies": {
-  "mth-worldlink": "file:../mth-api"
+  "mthlogistiek-worldlink-api": "git+https://github.com/<your-username>/mthlogistiek-wordlink-api.git"
 }
 ```
 
 ## Quick start
 
 ```ts
-import { MthClient } from "mth-worldlink";
+import { MthClient } from "mthlogistiek-worldlink-api";
 
 const mth = new MthClient({
   username: process.env.MTH_USERNAME!,
@@ -118,7 +118,7 @@ Per shipment: packing defaults to `Pakket/Collo` (109), insurance `0.00`,
 
 ```ts
 // lib/mth.ts — one shared instance so the session cookie is reused
-import { MthClient } from "mth-worldlink";
+import { MthClient } from "mthlogistiek-worldlink-api";
 export const mth = new MthClient({
   username: process.env.MTH_USERNAME!,
   password: process.env.MTH_PASSWORD!,
@@ -140,9 +140,8 @@ from a separate request or background job.
 ## Notes & caveats
 
 - This talks to the same private endpoints as the portal UI; MendriX updates
-  (current: 2025.3.61) may change payloads. The wire types live in
-  [src/types.ts](src/types.ts), all captured traffic in
-  [portal-description.md](portal-description.md).
+  (current: 2025.3.61) may change payloads. The wire types, documented from
+  captured portal traffic, live in [src/types.ts](src/types.ts).
 - Cutoff time for product 43 is 19:00 (`getProductDetails(43).CutoffTime`);
   orders after cutoff get the next day's pickup window automatically via
   `GetTimeWindows`.
@@ -153,4 +152,4 @@ from a separate request or background job.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENCE)
